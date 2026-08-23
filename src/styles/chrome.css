@@ -208,16 +208,13 @@
   box-shadow: -1px 0 0 var(--rule), -40px 0 80px -40px rgb(0 0 0 / 0.45);
   display: flex;
   flex-direction: column;
-  transform: translateX(100%);
-  visibility: hidden;
-  transition: transform var(--dur-plate) var(--ease-arrive),
-    visibility 0s linear var(--dur-plate);
+  animation: lang-panel-in var(--dur-plate) var(--ease-arrive) both;
 }
 
-.lang-panel.is-open {
-  transform: none;
-  visibility: visible;
-  transition-delay: 0s;
+@keyframes lang-panel-in {
+  from {
+    transform: translateX(100%);
+  }
 }
 
 .lang-scrim {
@@ -338,7 +335,7 @@
   padding: var(--space-7) var(--gutter) var(--space-8);
   display: grid;
   gap: var(--space-6);
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   align-items: start;
 }
 

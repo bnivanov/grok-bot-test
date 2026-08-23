@@ -9,6 +9,7 @@
   isolation: isolate;
   min-height: min(88svh, 54rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   padding-bottom: var(--space-5);
   border-bottom: var(--hairline) solid var(--rule);
@@ -66,7 +67,7 @@
 
 .doors {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: var(--space-4);
   max-width: 46rem;
   margin-top: var(--space-6);

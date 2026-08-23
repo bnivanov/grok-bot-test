@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { PaletteStrip } from '@/components/atoms'
 import { packs, periods } from '@/data/catalog'
 import { paletteOf } from '@/data/eras'
@@ -16,7 +17,7 @@ function groupPacks(): { label: string; items: LanguagePack[] }[] {
 }
 
 export function LanguageSwitcher() {
-  const { packId, pack, tokenless, setPackId } = useLanguage()
+  const { packId, setPackId } = useLanguage()
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -38,43 +39,26 @@ export function LanguageSwitcher() {
 
   const summary = packId ? packId.replace(/^lang\./, '') : 'house'
 
-  return (
+  /* Mounted only while open, and portalled to the body. Parking it off the
+     right edge would add scrollable overflow at narrow widths, and leaving it
+     inside the masthead would make the mast's backdrop-filter its containing
+     block, anchoring `position: fixed` to the header instead of the viewport. */
+  const overlay = open ? (
     <>
       <button
-        ref={trigger}
         type="button"
-        className="btn lang-trigger"
-        aria-expanded={open}
-        aria-controls="language-panel"
-        onClick={() => setOpen((v) => !v)}
-      >
-        {activePalette.length > 0 ? (
-          <span className="lang-swatches" aria-hidden="true">
-            {activePalette.slice(0, 4).map((color, i) => (
-              <span key={`${color}-${i}`} className="lang-swatch" style={{ background: color }} />
-            ))}
-          </span>
-        ) : null}
-        <span>Language: {summary}</span>
-      </button>
-
-      {open ? (
-        <button
-          type="button"
-          className="lang-scrim"
-          aria-label="Close language packs"
-          onClick={() => setOpen(false)}
-        />
-      ) : null}
+        className="lang-scrim"
+        aria-label="Close language packs"
+        onClick={() => setOpen(false)}
+      />
 
       <div
         id="language-panel"
         ref={panel}
-        className={open ? 'lang-panel is-open' : 'lang-panel'}
+        className="lang-panel"
         role="dialog"
+        aria-modal="true"
         aria-label="Swap language pack"
-        aria-hidden={!open}
-        inert={open ? undefined : true}
       >
         <div className="lang-panel-head">
           <p className="label label--accent">Zen Garden mechanic</p>
@@ -83,12 +67,13 @@ export function LanguageSwitcher() {
             The scaffold does not move. Routes, ids, and copy stay fixed; only the visual
             language changes. In this slice the swap drives accent colour derived from a
             pack&rsquo;s <span className="mono">tokens.palette</span>, contrast-guarded against
-            the active theme.
+            the active room.
           </p>
           <button type="button" className="btn close" onClick={() => setOpen(false)}>
             Close
           </button>
         </div>
+
         <div className="lang-panel-body">
           <button
             type="button"
@@ -129,12 +114,29 @@ export function LanguageSwitcher() {
           ))}
         </div>
       </div>
+    </>
+  ) : null
 
-      {pack && tokenless ? (
-        <p className="visually-hidden" role="status">
-          {pack.id} is a stub with no tokens. The house accent stays in place.
-        </p>
-      ) : null}
+  return (
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        className="btn lang-trigger"
+        aria-expanded={open}
+        aria-controls={open ? 'language-panel' : undefined}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {activePalette.length > 0 ? (
+          <span className="lang-swatches" aria-hidden="true">
+            {activePalette.slice(0, 4).map((color, i) => (
+              <span key={`${color}-${i}`} className="lang-swatch" style={{ background: color }} />
+            ))}
+          </span>
+        ) : null}
+        <span>Language: {summary}</span>
+      </button>
+      {createPortal(overlay, document.body)}
     </>
   )
 }
