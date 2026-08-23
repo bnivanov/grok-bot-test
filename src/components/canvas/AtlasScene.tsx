@@ -195,8 +195,8 @@ export function AtlasScene({ theme, highlightPeriodId, reduced }: SceneProps) {
   return (
     <>
       <fog attach="fog" args={[ground, 6, 13]} />
-      <ambientLight intensity={gallery ? 0.5 : 0.85} />
-      <directionalLight position={[2.5, 4, 3]} intensity={gallery ? 1.35 : 1.15} />
+      <ambientLight intensity={gallery ? 0.5 : 0.42} />
+      <directionalLight position={[2.5, 4, 3]} intensity={gallery ? 1.35 : 0.85} />
       <group ref={group} position={[0.7, -0.14, 0]} rotation={[-0.02, 0, 0]}>
         <Graticule slabs={slabs} color={lineColor} />
         {slabs.map((slab) => (

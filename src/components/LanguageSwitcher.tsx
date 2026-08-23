@@ -81,7 +81,7 @@ export function LanguageSwitcher() {
             aria-pressed={packId === null}
             onClick={() => setPackId(null)}
           >
-            <span>
+            <span className="lang-option-text">
               <span className="lang-option-id">house</span>
               <span className="lang-option-note">Atlas default</span>
             </span>
@@ -100,7 +100,7 @@ export function LanguageSwitcher() {
                     aria-pressed={packId === item.id}
                     onClick={() => setPackId(item.id)}
                   >
-                    <span>
+                    <span className="lang-option-text">
                       <span className="lang-option-id">{item.id}</span>
                       <span className="lang-option-note">
                         {palette.length === 0 ? 'stub · no tokens yet' : item.region}

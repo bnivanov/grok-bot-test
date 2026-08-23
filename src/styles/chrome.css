@@ -181,8 +181,13 @@
 /* ---------- Language pack swapper (Zen Garden mechanic) ---------- */
 
 .lang-trigger {
-  max-width: 22rem;
+  max-width: 15rem;
+}
+
+.lang-trigger > span:last-child {
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lang-trigger .lang-swatches {
@@ -289,11 +294,16 @@
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
+.lang-option-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
 .lang-option-id {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--ink);
-  word-break: break-all;
 }
 
 .lang-option-note {

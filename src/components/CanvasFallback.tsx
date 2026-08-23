@@ -29,7 +29,7 @@ export function CanvasFallback() {
               width={extent.width}
               height={rowHeight * 0.34}
               fill={eraAccent(period.id, theme)}
-              opacity={0.5}
+              opacity={0.7}
             />
           )
         })}

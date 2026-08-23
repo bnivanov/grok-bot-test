@@ -74,6 +74,7 @@
   font-size: var(--text-2xs);
   color: var(--ink-3);
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .spine-tick::after {
@@ -138,7 +139,7 @@
   display: flex;
   align-items: center;
   padding-inline: 0.45rem;
-  background: color-mix(in srgb, var(--era-accent) 26%, transparent);
+  background: color-mix(in srgb, var(--era-accent) 32%, transparent);
   border-left: 2px solid var(--era-accent);
   transition: background-color var(--dur-ui) var(--ease-arrive);
 }
