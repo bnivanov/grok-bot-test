@@ -1,148 +1,216 @@
 import { Link, useParams } from 'react-router-dom'
-import { getPack } from '@/data/catalog'
+import { EvidenceBadge, PaletteStrip, StatusBadge, StubMark } from '@/components/atoms'
+import { CopyButton } from '@/components/CopyButton'
+import { getPack, getPeriod } from '@/data/catalog'
+import { paletteOf } from '@/data/eras'
+import { useLanguage } from '@/lang/LanguageProvider'
+import type { Rubric as RubricShape } from '@/types/atlas'
 
 export function PackPage() {
   const { packId = '' } = useParams()
   const pack = getPack(packId)
+  const { packId: activeLanguage, setPackId } = useLanguage()
 
   if (!pack) {
     return (
       <main className="page">
-        <h1>Unknown pack</h1>
-        <p>
-          <code>{packId}</code> is not in the frozen set. <Link to="/agent">Pack index</Link>
-        </p>
+        <header className="page-head">
+          <p className="label label--accent crumb">
+            <Link to="/agent">Agent / packs</Link>
+          </p>
+          <h1>Unknown pack</h1>
+          <p className="lede">
+            <span className="mono">{packId}</span> is not in the frozen set of 21.
+          </p>
+        </header>
+        <Link className="btn" to="/agent">
+          Back to the pack index
+        </Link>
       </main>
     )
   }
 
+  const period = pack.primaryPeriod ? getPeriod(pack.primaryPeriod) : undefined
+  const palette = paletteOf(pack.id)
+  const isActive = activeLanguage === pack.id
+  const json = JSON.stringify(pack, null, 2)
+
   return (
-    <main className="page pack-page">
-      <p className="eyebrow">
-        <Link to="/agent">Agent / packs</Link>
-      </p>
+    <main className="page page--pack">
       <header className="page-head">
-        <p className="badge-row">
-          <span className="badge">{pack.status}</span>
-          <span className="badge">{pack.region}</span>
-          {pack.toggles.anti_slop ? <span className="badge badge--warn">anti_slop</span> : null}
+        <p className="label label--accent crumb">
+          <Link to="/agent">Agent / packs</Link>
         </p>
-        <h1>{pack.id}</h1>
-        <p className="meta">
-          primaryPeriod:{' '}
-          {pack.primaryPeriod ? (
-            <Link to={`/human/${pack.primaryPeriod}`}>{pack.primaryPeriod}</Link>
+        <h1 className="pack-title mono">{pack.id}</h1>
+        <div className="badge-row">
+          <StatusBadge status={pack.status} />
+          <span className="badge badge--plain">{pack.region}</span>
+          {pack.toggles.anti_slop ? <span className="badge badge--stub">anti_slop</span> : null}
+          {period ? (
+            <Link className="badge badge--plain" to={`/human/${period.id}`}>
+              {period.years} · {period.label}
+            </Link>
           ) : (
-            'null'
+            <span className="badge badge--plain">primaryPeriod: null · wing</span>
           )}
-        </p>
+        </div>
+        <div className="pack-actions">
+          <button
+            type="button"
+            className="btn"
+            aria-pressed={isActive}
+            disabled={palette.length === 0}
+            onClick={() => setPackId(isActive ? null : pack.id)}
+          >
+            {palette.length === 0
+              ? 'no tokens to apply'
+              : isActive
+                ? 'language applied'
+                : 'apply as site language'}
+          </button>
+          <CopyButton value={json} label="copy pack json" />
+        </div>
       </header>
-      {pack.stubNote ? <p className="callout">{pack.stubNote}</p> : null}
 
-      <Field title="copyTone" body={pack.copyTone || '—'} />
-      <List title="layoutPatterns" items={pack.layoutPatterns} />
-      <List title="motionGrammar" items={pack.motionGrammar} />
-      <List title="antiPatterns" items={pack.antiPatterns} />
-      <List title="generationConstraints" items={pack.generationConstraints} />
+      {pack.stubNote ? <StubMark>{pack.stubNote}</StubMark> : null}
 
-      <section>
-        <h2>tokens</h2>
-        <pre>{JSON.stringify(pack.tokens, null, 2)}</pre>
-      </section>
+      <div className="pack-grid">
+        <div className="pack-main">
+          <FieldCard title="copyTone">
+            <p>{pack.copyTone || <span className="meta">Not recorded on this stub.</span>}</p>
+          </FieldCard>
 
-      <section>
-        <h2>toggles</h2>
-        <pre>{JSON.stringify(pack.toggles, null, 2)}</pre>
-      </section>
+          <FieldCard title="layoutPatterns" count={pack.layoutPatterns.length}>
+            <TokenList items={pack.layoutPatterns} />
+          </FieldCard>
 
-      <section>
-        <h2>evidence</h2>
-        {pack.evidence.length === 0 ? (
-          <p className="meta">None in this stub.</p>
-        ) : (
-          <ul>
-            {pack.evidence.map((item) => (
-              <li key={`${item.type}-${item.ref}`}>
-                <span className="badge">{item.type}</span> {item.label}{' '}
-                <span className="mono">({item.ref})</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          <FieldCard title="motionGrammar" count={pack.motionGrammar.length}>
+            <TokenList items={pack.motionGrammar} />
+          </FieldCard>
 
-      <section>
-        <h2>promptSkeletons</h2>
-        {pack.promptSkeletons.length === 0 ? (
-          <p className="meta">None in this stub.</p>
-        ) : (
-          pack.promptSkeletons.map((sk) => (
-            <article key={sk.id} className="prompt">
-              <h3>
-                {sk.title} <span className="mono">{sk.id}</span>
-              </h3>
-              <pre className="prompt-body">{sk.prompt}</pre>
-            </article>
-          ))
-        )}
-      </section>
+          <FieldCard title="antiPatterns" count={pack.antiPatterns.length}>
+            <TokenList items={pack.antiPatterns} tone="warn" />
+          </FieldCard>
 
-      <Rubric title="teachRubric" rubric={pack.teachRubric} />
-      <Rubric title="critiqueRubric" rubric={pack.critiqueRubric} />
+          <FieldCard title="generationConstraints" count={pack.generationConstraints.length}>
+            {pack.generationConstraints.length === 0 ? (
+              <p className="meta">[]</p>
+            ) : (
+              <ul className="constraint-list">
+                {pack.generationConstraints.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </FieldCard>
+
+          <FieldCard title="promptSkeletons" count={pack.promptSkeletons.length}>
+            {pack.promptSkeletons.length === 0 ? (
+              <p className="meta">None on this stub.</p>
+            ) : (
+              <div className="prompt-stack">
+                {pack.promptSkeletons.map((skeleton) => (
+                  <article key={skeleton.id} className="prompt">
+                    <header className="prompt-head">
+                      <h3>{skeleton.title}</h3>
+                      <span className="mono meta">{skeleton.id}</span>
+                      <CopyButton value={skeleton.prompt} label="copy" />
+                    </header>
+                    <pre className="code-block">{skeleton.prompt}</pre>
+                  </article>
+                ))}
+              </div>
+            )}
+          </FieldCard>
+
+          <FieldCard title="evidence" count={pack.evidence.length}>
+            {pack.evidence.length === 0 ? (
+              <p className="meta">None on this stub.</p>
+            ) : (
+              <ul className="evidence-list">
+                {pack.evidence.map((item) => (
+                  <li key={`${item.type}-${item.ref}`}>
+                    <EvidenceBadge type={item.type} />
+                    <span>{item.label}</span>
+                    <span className="mono meta">{item.ref}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </FieldCard>
+
+          <Rubric title="teachRubric" rubric={pack.teachRubric} />
+          <Rubric title="critiqueRubric" rubric={pack.critiqueRubric} />
+        </div>
+
+        <aside className="pack-aside">
+          <FieldCard title="tokens">
+            {palette.length > 0 ? (
+              <PaletteStrip palette={palette} label="tokens.palette" />
+            ) : null}
+            <pre className="code-block">{JSON.stringify(pack.tokens, null, 2)}</pre>
+          </FieldCard>
+          <FieldCard title="toggles">
+            <pre className="code-block">{JSON.stringify(pack.toggles, null, 2)}</pre>
+          </FieldCard>
+        </aside>
+      </div>
     </main>
   )
 }
 
-function Field({ title, body }: { title: string; body: string }) {
-  return (
-    <section>
-      <h2>{title}</h2>
-      <p>{body}</p>
-    </section>
-  )
-}
-
-function List({ title, items }: { title: string; items: string[] }) {
-  return (
-    <section>
-      <h2>{title}</h2>
-      {items.length === 0 ? (
-        <p className="meta">[]</p>
-      ) : (
-        <ul>
-          {items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      )}
-    </section>
-  )
-}
-
-function Rubric({
+function FieldCard({
   title,
-  rubric,
+  count,
+  children,
 }: {
   title: string
-  rubric: { dimensions: { id: string; label: string; description: string }[]; notes?: string }
+  count?: number
+  children: React.ReactNode
 }) {
   return (
-    <section>
-      <h2>{title}</h2>
-      {rubric.notes ? <p>{rubric.notes}</p> : null}
+    <section className="field">
+      <div className="rule-head">
+        <h2 className="field-title mono">{title}</h2>
+        {count === undefined ? null : <p className="label">{count}</p>}
+      </div>
+      <div className="field-body">{children}</div>
+    </section>
+  )
+}
+
+function TokenList({ items, tone }: { items: string[]; tone?: 'warn' }) {
+  if (items.length === 0) return <p className="meta">[]</p>
+  return (
+    <ul className={tone === 'warn' ? 'token-list token-list--warn' : 'token-list'}>
+      {items.map((item) => (
+        <li key={item} className="mono">
+          {item}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Rubric({ title, rubric }: { title: string; rubric: RubricShape }) {
+  return (
+    <FieldCard title={title} count={rubric.dimensions.length}>
+      {rubric.notes ? <p className="meta rubric-notes">{rubric.notes}</p> : null}
       {rubric.dimensions.length === 0 ? (
         <p className="meta">No dimensions on this stub.</p>
       ) : (
-        <ul>
-          {rubric.dimensions.map((d) => (
-            <li key={d.id}>
-              <strong>{d.label}</strong> <span className="mono">{d.id}</span>
-              <br />
-              {d.description}
-            </li>
+        <dl className="rubric">
+          {rubric.dimensions.map((dimension) => (
+            <div key={dimension.id} className="rubric-row">
+              <dt>
+                <span className="rubric-label">{dimension.label}</span>
+                <span className="mono meta">{dimension.id}</span>
+              </dt>
+              <dd>{dimension.description}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       )}
-    </section>
+    </FieldCard>
   )
 }
