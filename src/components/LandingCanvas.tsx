@@ -1,6 +1,10 @@
-import { Component, type ReactNode, useEffect, useRef, useState } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import type { Mesh } from 'three'
+import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { AtlasScene } from '@/components/canvas/AtlasScene'
+import { CanvasFallback } from '@/components/CanvasFallback'
+import { useLanguage } from '@/lang/LanguageProvider'
+import { useReducedMotion } from '@/lib/useReducedMotion'
+import { useTheme } from '@/theme/ThemeProvider'
 
 function isWebGLAvailable(): boolean {
   try {
@@ -26,61 +30,70 @@ class WebGLErrorBoundary extends Component<
   }
 
   render() {
-    if (this.state.failed) return this.props.fallback
-    return this.props.children
+    return this.state.failed ? this.props.fallback : this.props.children
   }
 }
 
-function AtlasForm() {
-  const mesh = useRef<Mesh>(null)
-  useFrame((_, delta) => {
-    if (!mesh.current) return
-    mesh.current.rotation.y += delta * 0.22
-    mesh.current.rotation.x += delta * 0.05
-  })
-  return (
-    <mesh ref={mesh}>
-      <icosahedronGeometry args={[1.15, 0]} />
-      <meshStandardMaterial color="#e8e0d0" wireframe transparent opacity={0.85} />
-    </mesh>
+/** Render only while the canvas is on screen and the tab is focused. */
+function useAwake(ref: React.RefObject<HTMLElement | null>): boolean {
+  const [visible, setVisible] = useState(true)
+  const [focused, setFocused] = useState(
+    () => typeof document === 'undefined' || !document.hidden,
   )
-}
 
-function Fallback() {
-  return (
-    <div className="canvas-fallback" aria-hidden="true">
-      <svg viewBox="0 0 200 200" className="canvas-fallback-mark">
-        <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" />
-        <circle cx="100" cy="100" r="10" fill="currentColor" />
-      </svg>
-    </div>
-  )
+  useEffect(() => {
+    const node = ref.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => setVisible(entries.some((entry) => entry.isIntersecting)),
+      { threshold: 0.01 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [ref])
+
+  useEffect(() => {
+    const onVisibility = () => setFocused(!document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  return visible && focused
 }
 
 export function LandingCanvas() {
-  const [ok, setOk] = useState<boolean | null>(null)
+  const host = useRef<HTMLDivElement>(null)
+  const [supported, setSupported] = useState<boolean | null>(null)
+  const reduced = useReducedMotion()
+  const { theme } = useTheme()
+  const { pack } = useLanguage()
+  const awake = useAwake(host)
 
   useEffect(() => {
-    setOk(isWebGLAvailable())
+    setSupported(isWebGLAvailable())
   }, [])
 
-  if (ok === null) return <div className="canvas-slot" aria-hidden="true" />
-  if (!ok) return <Fallback />
+  if (supported === false) return <CanvasFallback />
 
   return (
-    <div className="canvas-slot">
-      <WebGLErrorBoundary fallback={<Fallback />}>
-        <Canvas
-          dpr={[1, 1.5]}
-          gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
-          camera={{ position: [0, 0, 3.4], fov: 42 }}
-          style={{ pointerEvents: 'none' }}
-        >
-          <ambientLight intensity={0.45} />
-          <directionalLight position={[3, 2, 4]} intensity={1.05} />
-          <AtlasForm />
-        </Canvas>
-      </WebGLErrorBoundary>
+    <div className="canvas-slot" ref={host} aria-hidden="true">
+      {supported === null ? null : (
+        <WebGLErrorBoundary fallback={<CanvasFallback />}>
+          <Canvas
+            dpr={[1, 1.6]}
+            frameloop={reduced ? 'demand' : awake ? 'always' : 'never'}
+            gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
+            camera={{ position: [0, 0.92, 4.3], fov: 38 }}
+            style={{ pointerEvents: 'none' }}
+          >
+            <AtlasScene
+              theme={theme}
+              highlightPeriodId={pack?.primaryPeriod ?? null}
+              reduced={reduced}
+            />
+          </Canvas>
+        </WebGLErrorBoundary>
+      )}
     </div>
   )
 }
