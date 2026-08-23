@@ -1,0 +1,89 @@
+{
+  "id": "lang.global.reaction.brutal_raw.v1",
+  "primaryPeriod": "period.reaction_ai_default",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#ffff00",
+      "#000000",
+      "#ff0000",
+      "#ffffff"
+    ],
+    "typography": "raw system or grotesque, colliding sizes",
+    "density": "uneven, exposed structure"
+  },
+  "layoutPatterns": [
+    "exposed-grid",
+    "unstyled-default-plus-accent",
+    "asymmetric-poster"
+  ],
+  "motionGrammar": [
+    "none-or-abrupt",
+    "no-ease-in-out-luxury"
+  ],
+  "copyTone": "Blunt, anti-smooth, sometimes sarcastic.",
+  "antiPatterns": [
+    "soft-shadow-cards",
+    "inter-on-navy-gradient",
+    "rounded-2xl-everywhere"
+  ],
+  "generationConstraints": [
+    "Roughness must be intentional, not unfinished scaffold CSS.",
+    "Do not aestheticize this into a purchasable \"brutalism kit\" without saying so."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: brutal / raw reaction",
+      "prompt": "Using only pack lang.global.reaction.brutal_raw.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.reaction.brutal_raw.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.reaction.brutal_raw.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.reaction_ai_default",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

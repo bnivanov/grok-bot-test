@@ -1,0 +1,88 @@
+{
+  "id": "lang.kr.social.cyworld_minihompy.v1",
+  "primaryPeriod": "period.web20_gloss",
+  "status": "full",
+  "region": "kr",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#ff6bb5",
+      "#7ec8e3",
+      "#ffffff",
+      "#222222"
+    ],
+    "typography": "compact hangul UI, decorated mini-room captions (placeholder)",
+    "density": "mini-hompy modules, scrapbook + dashboard"
+  },
+  "layoutPatterns": [
+    "miniroom-stage",
+    "photo-scrap",
+    "ilchon-adjacent-modules"
+  ],
+  "motionGrammar": [
+    "flash-or-gif-room",
+    "hover-decorate"
+  ],
+  "copyTone": "Social-personal, decorative, community-inside-a-room.",
+  "antiPatterns": [
+    "facebook-blue-clone",
+    "generic-web20-badge-row-only"
+  ],
+  "generationConstraints": [
+    "Do not reduce Minihompy to \"Asian MySpace\". Describe its own modules.",
+    "Placeholder content only in v1; no invented canon."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: Cyworld Minihompy",
+      "prompt": "Using only pack lang.kr.social.cyworld_minihompy.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.kr.social.cyworld_minihompy.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.kr.social.cyworld_minihompy.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.web20_gloss",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

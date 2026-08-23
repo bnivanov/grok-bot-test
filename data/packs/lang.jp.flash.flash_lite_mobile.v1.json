@@ -1,0 +1,24 @@
+{
+  "id": "lang.jp.flash.flash_lite_mobile.v1",
+  "primaryPeriod": "period.flash_agency",
+  "status": "stub",
+  "region": "jp",
+  "tokens": {},
+  "layoutPatterns": [],
+  "motionGrammar": [],
+  "copyTone": "",
+  "antiPatterns": [],
+  "generationConstraints": [
+    "Pack is a stub. Do not generate as if complete."
+  ],
+  "promptSkeletons": [],
+  "evidence": [],
+  "teachRubric": {
+    "dimensions": []
+  },
+  "critiqueRubric": {
+    "dimensions": []
+  },
+  "toggles": {},
+  "stubNote": "Stub. Flash Lite on Japanese mobile sits beside the Flash agency spine, not a separate period. Research pending."
+}

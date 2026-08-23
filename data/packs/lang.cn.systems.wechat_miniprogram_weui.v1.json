@@ -1,0 +1,91 @@
+{
+  "id": "lang.cn.systems.wechat_miniprogram_weui.v1",
+  "primaryPeriod": "period.material_product_systems",
+  "status": "full",
+  "region": "cn",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#07c160",
+      "#191919",
+      "#f7f7f7",
+      "#576b95"
+    ],
+    "typography": "WeUI / miniprogram system type (placeholder)",
+    "density": "cell lists, toasts, bars — super-app interior"
+  },
+  "layoutPatterns": [
+    "cells-list",
+    "weui-btn-primary",
+    "tabbar",
+    "miniprogram-page"
+  ],
+  "motionGrammar": [
+    "view-enter",
+    "toast",
+    "action-sheet"
+  ],
+  "copyTone": "Platform-system, concise, service-task.",
+  "antiPatterns": [
+    "bootstrap-jumbotron",
+    "ios6-skeuo",
+    "western-material-copy-paste"
+  ],
+  "generationConstraints": [
+    "This is a product-system pack on the systems spine, not a CN portals wing.",
+    "Do not invent a \"WeChat school\" beyond documented WeUI/miniprogram patterns."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: WeUI / miniprogram",
+      "prompt": "Using only pack lang.cn.systems.wechat_miniprogram_weui.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.cn.systems.wechat_miniprogram_weui.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.cn.systems.wechat_miniprogram_weui.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.material_product_systems",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

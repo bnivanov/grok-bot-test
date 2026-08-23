@@ -1,0 +1,24 @@
+{
+  "id": "lang.br.flash.agency_commercial.v1",
+  "primaryPeriod": "period.flash_agency",
+  "status": "stub",
+  "region": "br",
+  "tokens": {},
+  "layoutPatterns": [],
+  "motionGrammar": [],
+  "copyTone": "",
+  "antiPatterns": [],
+  "generationConstraints": [
+    "Pack is a stub. Do not generate as if complete."
+  ],
+  "promptSkeletons": [],
+  "evidence": [],
+  "teachRubric": {
+    "dimensions": []
+  },
+  "critiqueRubric": {
+    "dimensions": []
+  },
+  "toggles": {},
+  "stubNote": "Stub. Brazilian commercial Flash/agency work is acknowledged, not filled. Do not invent a national school to occupy this id."
+}

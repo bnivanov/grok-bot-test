@@ -1,0 +1,91 @@
+{
+  "id": "lang.global.standards.zen_garden.v1",
+  "primaryPeriod": "period.standards_zen",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#2b2b2b",
+      "#c9a227",
+      "#f7f3ea",
+      "#3d5a4c"
+    ],
+    "typography": "web-safe plus emerging @font-face; strong heading hierarchy",
+    "density": "document-like, CSS-positioned"
+  },
+  "layoutPatterns": [
+    "single-html-many-skins",
+    "named-hooks-in-markup",
+    "sidebar-or-masthead-from-css"
+  ],
+  "motionGrammar": [
+    "css-hover",
+    "optional-png-transparency",
+    "almost-no-js-required"
+  ],
+  "copyTone": "Standards-evangelist, precise, slightly manifesto.",
+  "antiPatterns": [
+    "presentational-html",
+    "table-layout-as-default",
+    "theme-forking-the-document"
+  ],
+  "generationConstraints": [
+    "Keep the content scaffold fixed; only the visual language pack may change.",
+    "Do not alter copy to make a skin work.",
+    "This pack is the namesake Zen Garden mechanic."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: CSS Zen Garden / standards",
+      "prompt": "Using only pack lang.global.standards.zen_garden.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.standards.zen_garden.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.standards.zen_garden.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.standards_zen",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

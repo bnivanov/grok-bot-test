@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-history-atlas.local/schema/pack.schema.json",
+  "title": "Design History Atlas language pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "primaryPeriod",
+    "status",
+    "region",
+    "tokens",
+    "layoutPatterns",
+    "motionGrammar",
+    "copyTone",
+    "antiPatterns",
+    "generationConstraints",
+    "promptSkeletons",
+    "evidence",
+    "teachRubric",
+    "critiqueRubric",
+    "toggles"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^lang\\.[a-z0-9_]+\\.[a-z0-9_]+\\.[a-z0-9_]+\\.v[0-9]+$"
+    },
+    "primaryPeriod": {
+      "type": ["string", "null"],
+      "pattern": "^period\\.[a-z0-9_]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["full", "stub"]
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tokens": {
+      "type": "object"
+    },
+    "layoutPatterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "motionGrammar": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "copyTone": {
+      "type": "string"
+    },
+    "antiPatterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "generationConstraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "promptSkeletons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "prompt"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "prompt": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "ref", "label"],
+        "properties": {
+          "type": { "type": "string", "enum": ["remake", "distillation", "wayback"] },
+          "ref": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "teachRubric": { "$ref": "#/$defs/rubric" },
+    "critiqueRubric": { "$ref": "#/$defs/rubric" },
+    "toggles": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" },
+      "properties": {
+        "anti_slop": { "type": "boolean" }
+      }
+    },
+    "stubNote": { "type": "string" }
+  },
+  "$defs": {
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimensions"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "description"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

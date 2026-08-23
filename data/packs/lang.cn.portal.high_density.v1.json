@@ -1,0 +1,25 @@
+{
+  "id": "lang.cn.portal.high_density.v1",
+  "primaryPeriod": null,
+  "status": "stub",
+  "region": "cn",
+  "tokens": {},
+  "layoutPatterns": [],
+  "motionGrammar": [],
+  "copyTone": "",
+  "antiPatterns": [],
+  "generationConstraints": [
+    "Pack is a stub. Do not generate as if complete.",
+    "Not a spine period. Wing wing.cn-portals only."
+  ],
+  "promptSkeletons": [],
+  "evidence": [],
+  "teachRubric": {
+    "dimensions": []
+  },
+  "critiqueRubric": {
+    "dimensions": []
+  },
+  "toggles": {},
+  "stubNote": "Stub wing pack for high-density Chinese portals. No East Asia portals spine period in v1. Research pending; do not invent a school."
+}

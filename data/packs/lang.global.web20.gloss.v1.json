@@ -1,0 +1,92 @@
+{
+  "id": "lang.global.web20.gloss.v1",
+  "primaryPeriod": "period.web20_gloss",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#3b5998",
+      "#87cefa",
+      "#ffffff",
+      "#ffcc00",
+      "#e5e5e5"
+    ],
+    "typography": "Lucida/Helvetica/Arial, plump badges, reflections",
+    "density": "rounded modules, generous padding"
+  },
+  "layoutPatterns": [
+    "badge-row",
+    "glossy-button",
+    "three-column-product",
+    "tag-cloud"
+  ],
+  "motionGrammar": [
+    "css-gradient-static",
+    "jquery-slide",
+    "reflection-gimmick"
+  ],
+  "copyTone": "Beta-optimistic, community, \"you\" as product.",
+  "antiPatterns": [
+    "flat-metro-reduction",
+    "material-elevation",
+    "ai-aurora-background"
+  ],
+  "generationConstraints": [
+    "Gloss is a material, not a glassmorphism blur stack.",
+    "Do not flatten this pack into generic startup UI."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: Web 2.0 gloss",
+      "prompt": "Using only pack lang.global.web20.gloss.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.web20.gloss.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.web20.gloss.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.web20_gloss",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

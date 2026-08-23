@@ -1,0 +1,92 @@
+{
+  "id": "lang.global.flash.agency_portfolio.v1",
+  "primaryPeriod": "period.flash_agency",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#111111",
+      "#ff3300",
+      "#f4f0e6",
+      "#8899aa"
+    ],
+    "typography": "custom/display loaded inside the experience; body often image-type",
+    "density": "cinematic, one-scene-at-a-time"
+  },
+  "layoutPatterns": [
+    "stage-intro",
+    "skip-intro-affordance",
+    "portfolio-reel",
+    "preloader"
+  ],
+  "motionGrammar": [
+    "timeline-tweens",
+    "sound-optional",
+    "full-stage-transitions"
+  ],
+  "copyTone": "Agency-confident, short, award-site terse.",
+  "antiPatterns": [
+    "long-form-blog-layout",
+    "bootstrap-grid",
+    "autoplaying-hero-video-as-flash-substitute"
+  ],
+  "generationConstraints": [
+    "Treat motion as structure, not decoration on a static card.",
+    "Do not fake a .swf; describe a remake or distillation.",
+    "Always offer a way out of intro sequences in documentation."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: Flash agency portfolios",
+      "prompt": "Using only pack lang.global.flash.agency_portfolio.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.flash.agency_portfolio.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.flash.agency_portfolio.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.flash_agency",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

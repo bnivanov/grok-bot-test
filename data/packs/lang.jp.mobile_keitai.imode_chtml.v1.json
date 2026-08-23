@@ -1,0 +1,90 @@
+{
+  "id": "lang.jp.mobile_keitai.imode_chtml.v1",
+  "primaryPeriod": "period.jp_keitai_imode",
+  "status": "full",
+  "region": "jp",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#ffffff",
+      "#0000cc",
+      "#ff6600",
+      "#eeeeee"
+    ],
+    "typography": "compact gothic, emoji/pictogram as UI, tiny screens",
+    "density": "very high information per screen, short pages"
+  },
+  "layoutPatterns": [
+    "linear-chtml",
+    "emoji-bullet-nav",
+    "tiny-viewport-stack",
+    "carrier-page-chunks"
+  ],
+  "motionGrammar": [
+    "almost-none",
+    "optional-animated-gif"
+  ],
+  "copyTone": "Service-direct, compact Japanese mobile web phrasing (placeholder; do not fake copy).",
+  "antiPatterns": [
+    "desktop-first-responsive",
+    "app-store-ios-skeuo",
+    "western-web20-gloss-as-default"
+  ],
+  "generationConstraints": [
+    "This is a spine period, not a regional wing.",
+    "Do not treat i-mode as a cute aesthetic overlay on desktop pages."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: i-mode / cHTML keitai",
+      "prompt": "Using only pack lang.jp.mobile_keitai.imode_chtml.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.jp.mobile_keitai.imode_chtml.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.jp.mobile_keitai.imode_chtml.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.jp_keitai_imode",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

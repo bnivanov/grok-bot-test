@@ -1,0 +1,118 @@
+{
+  "spineVersion": "v1",
+  "periods": [
+    {
+      "id": "period.early_vernacular",
+      "years": "1994–2001"
+    },
+    {
+      "id": "period.flash_agency",
+      "years": "1998–2008"
+    },
+    {
+      "id": "period.jp_keitai_imode",
+      "years": "1999–2010",
+      "note": "Spine period, not a wing."
+    },
+    {
+      "id": "period.standards_zen",
+      "years": "2002–2009"
+    },
+    {
+      "id": "period.web20_gloss",
+      "years": "2004–2011"
+    },
+    {
+      "id": "period.skeuomorphic_mobile",
+      "years": "2007–2013"
+    },
+    {
+      "id": "period.flat_metro",
+      "years": "2010–2015"
+    },
+    {
+      "id": "period.responsive_bootstrap",
+      "years": "2010–2016"
+    },
+    {
+      "id": "period.material_product_systems",
+      "years": "2014–2020"
+    },
+    {
+      "id": "period.reaction_ai_default",
+      "years": "2014–"
+    }
+  ],
+  "packs": {
+    "full": [
+      "lang.global.vernacular.early_tables.v1",
+      "lang.global.flash.agency_portfolio.v1",
+      "lang.global.standards.zen_garden.v1",
+      "lang.global.web20.gloss.v1",
+      "lang.global.skeuo.ios_era.v1",
+      "lang.global.flat.metro.v1",
+      "lang.global.responsive.bootstrap.v1",
+      "lang.global.systems.material.v1",
+      "lang.global.reaction.brutal_raw.v1",
+      "lang.global.reaction.anti_design.v1",
+      "lang.global.glass.glassmorphism.v1",
+      "lang.global.ai.ai_default_critique_teach.v1",
+      "lang.jp.mobile_keitai.imode_chtml.v1",
+      "lang.jp.density.ma_spectrum.v1",
+      "lang.kr.social.cyworld_minihompy.v1",
+      "lang.ru.systems.bem.v1",
+      "lang.cn.systems.wechat_miniprogram_weui.v1"
+    ],
+    "stub": [
+      "lang.cn.portal.high_density.v1",
+      "lang.jp.flash.flash_lite_mobile.v1",
+      "lang.br.flash.agency_commercial.v1",
+      "lang.za.vernacular.early_commercial.v1"
+    ]
+  },
+  "packPrimaryPeriod": {
+    "lang.global.vernacular.early_tables.v1": "period.early_vernacular",
+    "lang.global.flash.agency_portfolio.v1": "period.flash_agency",
+    "lang.global.standards.zen_garden.v1": "period.standards_zen",
+    "lang.global.web20.gloss.v1": "period.web20_gloss",
+    "lang.global.skeuo.ios_era.v1": "period.skeuomorphic_mobile",
+    "lang.global.flat.metro.v1": "period.flat_metro",
+    "lang.global.responsive.bootstrap.v1": "period.responsive_bootstrap",
+    "lang.global.systems.material.v1": "period.material_product_systems",
+    "lang.global.reaction.brutal_raw.v1": "period.reaction_ai_default",
+    "lang.global.reaction.anti_design.v1": "period.reaction_ai_default",
+    "lang.global.glass.glassmorphism.v1": "period.reaction_ai_default",
+    "lang.global.ai.ai_default_critique_teach.v1": "period.reaction_ai_default",
+    "lang.jp.mobile_keitai.imode_chtml.v1": "period.jp_keitai_imode",
+    "lang.jp.density.ma_spectrum.v1": "period.jp_keitai_imode",
+    "lang.kr.social.cyworld_minihompy.v1": "period.web20_gloss",
+    "lang.ru.systems.bem.v1": "period.material_product_systems",
+    "lang.cn.systems.wechat_miniprogram_weui.v1": "period.material_product_systems",
+    "lang.cn.portal.high_density.v1": null,
+    "lang.jp.flash.flash_lite_mobile.v1": "period.flash_agency",
+    "lang.br.flash.agency_commercial.v1": "period.flash_agency",
+    "lang.za.vernacular.early_commercial.v1": "period.early_vernacular"
+  },
+  "wings": [
+    {
+      "id": "wing.cn-portals",
+      "slug": "cn-portals",
+      "label": "Chinese Portals",
+      "status": "stub",
+      "primaryPeriod": null,
+      "relatedPacks": ["lang.cn.portal.high_density.v1"],
+      "note": "Stub wing only. There is no East Asia portals spine period."
+    }
+  ],
+  "structureLocks": [
+    "v1 spine is globally aimed: ten periods, strong packs plus labeled stubs, no invented schools.",
+    "period.jp_keitai_imode is a spine period, not a wing.",
+    "No East Asia portals spine period. Chinese portals exist only as stub wing wing.cn-portals.",
+    "Zen Garden mechanic: fixed content scaffold × swappable language packs. Do not fork the IA per pack.",
+    "Evidence items must be labeled remake | distillation | wayback.",
+    "Human view: timeline of periods + exhibits. Agent view: language packs as JSON + prompts only.",
+    "Equal information architecture for education, agent tooling, and museum — museum canvas is a placeholder in this slice.",
+    "lang.global.ai.ai_default_critique_teach.v1 must set toggles.anti_slop = true and include critique dimensions framework_sameness, glass_cliches, generative_slop.",
+    "Stub packs stay sparse and honest. Do not fill them with invented canons."
+  ]
+}
