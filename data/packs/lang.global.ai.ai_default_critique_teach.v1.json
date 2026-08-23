@@ -1,0 +1,100 @@
+{
+  "id": "lang.global.ai.ai_default_critique_teach.v1",
+  "primaryPeriod": "period.reaction_ai_default",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#0b1020",
+      "#7c3aed",
+      "#22d3ee",
+      "#f8fafc"
+    ],
+    "typography": "neutral geometric sans, oversized gradient headlines",
+    "density": "hero + three feature cards + testimonial row"
+  },
+  "layoutPatterns": [
+    "hero-gradient",
+    "three-feature-cards",
+    "social-proof-row",
+    "blob-mesh"
+  ],
+  "motionGrammar": [
+    "fade-up-on-scroll",
+    "soft-parallax",
+    "infinite-logo-marquee"
+  ],
+  "copyTone": "Teach this as a default to refuse: elevate, unlock, seamless, next-gen. Critique it; do not ship it unlabelled.",
+  "antiPatterns": [
+    "period-specific-craft",
+    "document-like-layout",
+    "honest-constraint-copy"
+  ],
+  "generationConstraints": [
+    "This pack is for teaching and critique, not for generating more AI-default sites unless asked to demonstrate the failure.",
+    "Always keep toggles.anti_slop true in tooling.",
+    "Score outputs on framework_sameness, glass_cliches, and generative_slop."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: AI-default look",
+      "prompt": "Using pack lang.global.ai.ai_default_critique_teach.v1, teach the AI-default web look as a problem. Name the three anti-slop dimensions. Do not present it as a desirable house style."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: anti-slop",
+      "prompt": "Critique a candidate UI on framework_sameness, glass_cliches, and generative_slop. Quote each dimension. anti_slop is on."
+    },
+    {
+      "id": "rewrite.out",
+      "title": "Rewrite: out of the default",
+      "prompt": "Rewrite a slop layout into a period-faithful or intentionally constrained alternative. State which pack you switched to. Do not invent a school."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.reaction_ai_default",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "recognition",
+        "label": "Recognition",
+        "description": "Can the student identify AI-default patterns without a moodboard."
+      },
+      {
+        "id": "refusal",
+        "label": "Refusal",
+        "description": "Can the student replace them using another pack rather than a new cliché."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "framework_sameness",
+        "label": "Framework sameness",
+        "description": "Flags interchangeable card-hero-grid product UI that could belong to any SaaS template."
+      },
+      {
+        "id": "glass_cliches",
+        "label": "Glass clichés",
+        "description": "Flags unmotivated blur, frost, aurora meshes, and decorative glass stacked as \"premium\"."
+      },
+      {
+        "id": "generative_slop",
+        "label": "Generative slop",
+        "description": "Flags purple-on-dark gradients, inter-ish neutrality, empty \"elevate your workflow\" copy, and texture-free smoothness."
+      }
+    ],
+    "notes": "Unified anti-slop rubric for the AI-default critique/teach pack. Keep anti_slop enabled."
+  },
+  "toggles": {
+    "anti_slop": true
+  }
+}

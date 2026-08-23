@@ -1,0 +1,91 @@
+{
+  "id": "lang.global.skeuo.ios_era.v1",
+  "primaryPeriod": "period.skeuomorphic_mobile",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#c8b7a6",
+      "#2c2c2c",
+      "#f4efe6",
+      "#6e8b3d"
+    ],
+    "typography": "system UI with stitched/letterpress headings",
+    "density": "object-like panels, inset controls"
+  },
+  "layoutPatterns": [
+    "leather-or-linen-well",
+    "green-felt-adjacent",
+    "physical-button-metaphor",
+    "page-curl-optional"
+  ],
+  "motionGrammar": [
+    "mechanized-settle",
+    "page-flip",
+    "press-insets"
+  ],
+  "copyTone": "App-as-object, short labels, analog metaphors.",
+  "antiPatterns": [
+    "flat-icon-line-set",
+    "neon-glass",
+    "bootstrap-navbar"
+  ],
+  "generationConstraints": [
+    "Texture must motivate a physical metaphor, not random noise overlays.",
+    "Do not restyle this as iOS 7 flat."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: skeuomorphic mobile",
+      "prompt": "Using only pack lang.global.skeuo.ios_era.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.skeuo.ios_era.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.skeuo.ios_era.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.skeuomorphic_mobile",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

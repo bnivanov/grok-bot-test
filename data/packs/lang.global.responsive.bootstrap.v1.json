@@ -1,0 +1,92 @@
+{
+  "id": "lang.global.responsive.bootstrap.v1",
+  "primaryPeriod": "period.responsive_bootstrap",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#563d7c",
+      "#428bca",
+      "#ffffff",
+      "#f5f5f5",
+      "#5cb85c"
+    ],
+    "typography": "Helvetica Neue / system sans, 14px body era",
+    "density": "12-column, stacked nav, jumbotron"
+  },
+  "layoutPatterns": [
+    "12-col-grid",
+    "navbar-inverse",
+    "jumbotron",
+    "media-object"
+  ],
+  "motionGrammar": [
+    "collapse-menu",
+    "fade-modal",
+    "no-scroll-hijack"
+  ],
+  "copyTone": "Documentation-adjacent, component-named, practical.",
+  "antiPatterns": [
+    "css-zen-unique-art-direction",
+    "flash-stage",
+    "ai-mesh-gradient"
+  ],
+  "generationConstraints": [
+    "Breakpoints and columns are the grammar.",
+    "Do not hide the framework look if the pack is about that look."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: responsive / Bootstrap",
+      "prompt": "Using only pack lang.global.responsive.bootstrap.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.responsive.bootstrap.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.responsive.bootstrap.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.responsive_bootstrap",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

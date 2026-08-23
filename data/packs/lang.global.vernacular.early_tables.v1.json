@@ -1,0 +1,93 @@
+{
+  "id": "lang.global.vernacular.early_tables.v1",
+  "primaryPeriod": "period.early_vernacular",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#c0c0c0",
+      "#0000ee",
+      "#ffffff",
+      "#ffff00",
+      "#000000"
+    ],
+    "typography": "browser-default, optional serif headings, bitmap accents",
+    "density": "low-to-medium nested tables"
+  },
+  "layoutPatterns": [
+    "nested-tables",
+    "spacer-gifs",
+    "center-alignment",
+    "optional-frameset"
+  ],
+  "motionGrammar": [
+    "gif-loop",
+    "blink-rare",
+    "no-css-transition"
+  ],
+  "copyTone": "Webmaster-personal, instructional, often first person.",
+  "antiPatterns": [
+    "css-grid-as-primary",
+    "card-hero-saas",
+    "utility-class-systems"
+  ],
+  "generationConstraints": [
+    "Do not emit a modern card grid as the primary layout.",
+    "Prefer table or flow metaphors.",
+    "Label reconstructions; never pose as a 1996 original."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: early vernacular tables",
+      "prompt": "Using only pack lang.global.vernacular.early_tables.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.vernacular.early_tables.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.vernacular.early_tables.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.early_vernacular",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

@@ -1,0 +1,89 @@
+{
+  "id": "lang.ru.systems.bem.v1",
+  "primaryPeriod": "period.material_product_systems",
+  "status": "full",
+  "region": "ru",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#ffcc00",
+      "#000000",
+      "#ffffff",
+      "#d00"
+    ],
+    "typography": "product sans, naming is the system",
+    "density": "block-element-modifier as architecture"
+  },
+  "layoutPatterns": [
+    "block-element-tree",
+    "independent-blocks",
+    "theme-via-modifier"
+  ],
+  "motionGrammar": [
+    "component-local",
+    "no-page-wide-flourish-required"
+  ],
+  "copyTone": "Engineering-explicit, naming-forward, documentation voice.",
+  "antiPatterns": [
+    "utility-soup-without-blocks",
+    "unnamed-div-soup",
+    "design-token-handwave"
+  ],
+  "generationConstraints": [
+    "BEM is a methodology pack, not a Yandex-skin pack unless evidence says so.",
+    "Maps to the product-systems spine, not a separate Russian-only period."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: BEM systems",
+      "prompt": "Using only pack lang.ru.systems.bem.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.ru.systems.bem.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.ru.systems.bem.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.material_product_systems",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "period.early_vernacular",
+    "slug": "early_vernacular",
+    "label": "Early Vernacular Web",
+    "years": "1994–2001",
+    "yearStart": 1994,
+    "yearEnd": 2001,
+    "isSpine": true,
+    "synopsis": "Placeholder. Personal homepages, table layout, and webmaster craft before a stabilized commercial design system. Content TBD; no invented schools."
+  },
+  {
+    "id": "period.flash_agency",
+    "slug": "flash_agency",
+    "label": "Flash Agency",
+    "years": "1998–2008",
+    "yearStart": 1998,
+    "yearEnd": 2008,
+    "isSpine": true,
+    "synopsis": "Placeholder. Agency portfolio sites and motion-forward Flash work as a dominant high-end web medium. Content TBD."
+  },
+  {
+    "id": "period.jp_keitai_imode",
+    "slug": "jp_keitai_imode",
+    "label": "Japanese Keitai / i-mode",
+    "years": "1999–2010",
+    "yearStart": 1999,
+    "yearEnd": 2010,
+    "isSpine": true,
+    "synopsis": "Placeholder. Spine period (not a wing) for keitai and i-mode mobile web grammar. Content TBD; do not collapse into a generic 'mobile' era."
+  },
+  {
+    "id": "period.standards_zen",
+    "slug": "standards_zen",
+    "label": "Standards & Zen Garden",
+    "years": "2002–2009",
+    "yearStart": 2002,
+    "yearEnd": 2009,
+    "isSpine": true,
+    "synopsis": "Placeholder. CSS Zen Garden as the namesake mechanic: one document, many visual languages. Web standards advocacy era. Content TBD."
+  },
+  {
+    "id": "period.web20_gloss",
+    "slug": "web20_gloss",
+    "label": "Web 2.0 Gloss",
+    "years": "2004–2011",
+    "yearStart": 2004,
+    "yearEnd": 2011,
+    "isSpine": true,
+    "synopsis": "Placeholder. Gloss, badges, gradients, and productized social web surfaces. Content TBD."
+  },
+  {
+    "id": "period.skeuomorphic_mobile",
+    "slug": "skeuomorphic_mobile",
+    "label": "Skeuomorphic Mobile",
+    "years": "2007–2013",
+    "yearStart": 2007,
+    "yearEnd": 2013,
+    "isSpine": true,
+    "synopsis": "Placeholder. Post-iPhone interface materials that imitate physical objects. Content TBD."
+  },
+  {
+    "id": "period.flat_metro",
+    "slug": "flat_metro",
+    "label": "Flat / Metro",
+    "years": "2010–2015",
+    "yearStart": 2010,
+    "yearEnd": 2015,
+    "isSpine": true,
+    "synopsis": "Placeholder. Flattened surfaces, typographic UI, and Metro-adjacent system language. Content TBD."
+  },
+  {
+    "id": "period.responsive_bootstrap",
+    "slug": "responsive_bootstrap",
+    "label": "Responsive / Bootstrap",
+    "years": "2010–2016",
+    "yearStart": 2010,
+    "yearEnd": 2016,
+    "isSpine": true,
+    "synopsis": "Placeholder. Grid systems, breakpoints, and framework-default page architecture. Content TBD."
+  },
+  {
+    "id": "period.material_product_systems",
+    "slug": "material_product_systems",
+    "label": "Material & Product Systems",
+    "years": "2014–2020",
+    "yearStart": 2014,
+    "yearEnd": 2020,
+    "isSpine": true,
+    "synopsis": "Placeholder. Design systems as product infrastructure (Material and peers). Content TBD."
+  },
+  {
+    "id": "period.reaction_ai_default",
+    "slug": "reaction_ai_default",
+    "label": "Reaction & AI-Default",
+    "years": "2014–",
+    "yearStart": 2014,
+    "yearEnd": null,
+    "isSpine": true,
+    "synopsis": "Placeholder. Reactions against system smoothness (brutal, anti-design, glass) and the later AI-default look. Content TBD; critique, do not canonize a single school."
+  }
+]

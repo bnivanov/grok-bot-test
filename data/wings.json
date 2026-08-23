@@ -1,0 +1,11 @@
+[
+  {
+    "id": "wing.cn-portals",
+    "slug": "cn-portals",
+    "label": "Chinese Portals",
+    "status": "stub",
+    "primaryPeriod": null,
+    "relatedPacks": ["lang.cn.portal.high_density.v1"],
+    "synopsis": "Stub wing. High-density Chinese portal grammar is not a v1 spine period. Research pending; do not invent a school."
+  }
+]

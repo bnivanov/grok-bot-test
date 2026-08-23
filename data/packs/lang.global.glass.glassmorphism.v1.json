@@ -1,0 +1,90 @@
+{
+  "id": "lang.global.glass.glassmorphism.v1",
+  "primaryPeriod": "period.reaction_ai_default",
+  "status": "full",
+  "region": "global",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#0f172a",
+      "#ffffffcc",
+      "#60a5fa",
+      "#a78bfa"
+    ],
+    "typography": "thin geometric sans on translucent panels",
+    "density": "floating panels over colorful depth"
+  },
+  "layoutPatterns": [
+    "frosted-panel",
+    "layered-depth",
+    "soft-orb-background"
+  ],
+  "motionGrammar": [
+    "slow-float",
+    "blur-settle",
+    "parallax-lite"
+  ],
+  "copyTone": "Premium-minimal, often too generic — teach the cliché as well as the craft.",
+  "antiPatterns": [
+    "opaque-material-cards",
+    "table-layout",
+    "brutal-exposure"
+  ],
+  "generationConstraints": [
+    "Glass needs a background worth blurring; do not frost a flat fill.",
+    "This pack maps to the reaction/AI-default spine, not a separate glass period."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: glassmorphism",
+      "prompt": "Using only pack lang.global.glass.glassmorphism.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.global.glass.glassmorphism.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.global.glass.glassmorphism.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.reaction_ai_default",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}

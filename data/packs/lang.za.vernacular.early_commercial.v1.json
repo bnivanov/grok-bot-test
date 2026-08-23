@@ -1,0 +1,24 @@
+{
+  "id": "lang.za.vernacular.early_commercial.v1",
+  "primaryPeriod": "period.early_vernacular",
+  "status": "stub",
+  "region": "za",
+  "tokens": {},
+  "layoutPatterns": [],
+  "motionGrammar": [],
+  "copyTone": "",
+  "antiPatterns": [],
+  "generationConstraints": [
+    "Pack is a stub. Do not generate as if complete."
+  ],
+  "promptSkeletons": [],
+  "evidence": [],
+  "teachRubric": {
+    "dimensions": []
+  },
+  "critiqueRubric": {
+    "dimensions": []
+  },
+  "toggles": {},
+  "stubNote": "Stub. Early commercial vernacular in South Africa is a labeled gap, not a synthesized canon."
+}

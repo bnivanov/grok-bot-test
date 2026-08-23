@@ -1,0 +1,89 @@
+{
+  "id": "lang.jp.density.ma_spectrum.v1",
+  "primaryPeriod": "period.jp_keitai_imode",
+  "status": "full",
+  "region": "jp",
+  "tokens": {
+    "placeholder": true,
+    "palette": [
+      "#1a1a1a",
+      "#f5f0e8",
+      "#c45c26",
+      "#7aa2a7"
+    ],
+    "typography": "dense information vs. reserved empty interval — a spectrum, not a slogan",
+    "density": "spectrum from packed to pauzy; name the point on the spectrum"
+  },
+  "layoutPatterns": [
+    "dense-portal-list",
+    "quiet-interval",
+    "mixed-script-hierarchy"
+  ],
+  "motionGrammar": [
+    "minimal",
+    "optional-soft-fade"
+  ],
+  "copyTone": "Descriptive, not mystical. Avoid essentializing \"Japanese design\".",
+  "antiPatterns": [
+    "zen-garden-as-japan",
+    "wabi-sabi-as-css",
+    "invented-school-names"
+  ],
+  "generationConstraints": [
+    "Ma here is a density spectrum for this period window, not a spiritual brand.",
+    "Do not collapse this pack into i-mode cHTML; they share a spine period but different grammars."
+  ],
+  "promptSkeletons": [
+    {
+      "id": "teach.overview",
+      "title": "Teach: density / ma spectrum",
+      "prompt": "Using only pack lang.jp.density.ma_spectrum.v1 as the style and constraint source, teach this language. Do not invent schools. Label any reconstruction remake | distillation | wayback."
+    },
+    {
+      "id": "generate.page",
+      "title": "Generate: pack-faithful page",
+      "prompt": "Generate one page that obeys tokens, layoutPatterns, motionGrammar, antiPatterns, and generationConstraints from lang.jp.density.ma_spectrum.v1. Prefer under-claiming over flourish."
+    },
+    {
+      "id": "critique.pass",
+      "title": "Critique: against this pack",
+      "prompt": "Critique a candidate UI against lang.jp.density.ma_spectrum.v1 teachRubric and critiqueRubric. Quote failing dimensions by id."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "distillation",
+      "ref": "scaffold://period.jp_keitai_imode",
+      "label": "Period distillation (scaffold placeholder, not a primary source)"
+    }
+  ],
+  "teachRubric": {
+    "dimensions": [
+      {
+        "id": "period_fit",
+        "label": "Period fit",
+        "description": "Choices match the dated window and the pack tokens, not a later default look."
+      },
+      {
+        "id": "honesty",
+        "label": "Evidence honesty",
+        "description": "Reconstructions are labeled remake, distillation, or wayback."
+      }
+    ]
+  },
+  "critiqueRubric": {
+    "dimensions": [
+      {
+        "id": "anachronism",
+        "label": "Anachronism",
+        "description": "Flags later UI systems smuggled into an earlier period."
+      },
+      {
+        "id": "overclaim",
+        "label": "Overclaim",
+        "description": "Flags invented movements, unnamed-as-named schools, or fake canons."
+      }
+    ]
+  },
+  "toggles": {}
+}
