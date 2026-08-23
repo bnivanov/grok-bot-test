@@ -20,7 +20,7 @@
   gap: 0.1rem;
   padding: var(--space-3) var(--space-5);
   border-right: var(--hairline) solid var(--rule);
-  min-inline-size: 6.5rem;
+  flex: 1 1 6.5rem;
 }
 
 .stat--emphasis {

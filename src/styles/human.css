@@ -394,6 +394,11 @@
   .spine-link {
     grid-template-columns: 1.8rem calc(var(--spine-label-width) - 1.8rem) 1fr;
   }
+
+  /* Five-year ticks collide once the track is this narrow. */
+  .spine-tick[data-decade='false'] {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {

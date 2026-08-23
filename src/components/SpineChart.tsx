@@ -26,7 +26,12 @@ export function SpineChart({ hrefPrefix = '#plate-' }: { hrefPrefix?: string }) 
     <div className="spine">
       <div className="spine-axis" aria-hidden="true">
         {ticks.map((year) => (
-          <span key={year} className="spine-tick" style={{ left: `${spinePosition(year)}%` }}>
+          <span
+            key={year}
+            className="spine-tick"
+            data-decade={year % 10 === 0}
+            style={{ left: `${spinePosition(year)}%` }}
+          >
             {year}
           </span>
         ))}

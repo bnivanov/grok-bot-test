@@ -289,6 +289,7 @@ code {
   font-size: var(--text-2xs);
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   transition: color var(--dur-ui) var(--ease-arrive),
     border-color var(--dur-ui) var(--ease-arrive),
