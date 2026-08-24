@@ -3,11 +3,25 @@ import { Link } from 'react-router-dom'
 export function NotFoundPage() {
   return (
     <main className="page">
-      <h1>Not in the atlas</h1>
-      <p>
-        That route is not on the v1 map. Return to the <Link to="/">landing</Link>,{' '}
-        <Link to="/human">human timeline</Link>, or <Link to="/agent">agent packs</Link>.
-      </p>
+      <header className="page-head">
+        <p className="label label--accent">404</p>
+        <h1>No such room</h1>
+        <p className="lede">
+          That path is not part of the frozen scaffold. The atlas has exactly two readings and
+          one shared front door.
+        </p>
+      </header>
+      <div className="badge-row">
+        <Link className="btn" to="/">
+          Atlas
+        </Link>
+        <Link className="btn" to="/human">
+          Human spine
+        </Link>
+        <Link className="btn" to="/agent">
+          Agent packs
+        </Link>
+      </div>
     </main>
   )
 }

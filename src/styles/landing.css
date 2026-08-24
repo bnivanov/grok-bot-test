@@ -1,0 +1,316 @@
+/* Landing: an atlas frontispiece, then a contents page, then the mechanic. */
+
+.landing {
+  display: block;
+}
+
+.frontispiece {
+  position: relative;
+  isolation: isolate;
+  min-height: min(82svh, 50rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  padding-bottom: var(--space-5);
+  border-bottom: var(--hairline) solid var(--rule);
+  overflow: clip;
+}
+
+.canvas-slot {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-canvas);
+}
+
+/* The copy sits in a readable well over the canvas; the scrim keeps body text
+   above 7:1 no matter what the scene is doing behind it. */
+.frontispiece::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      150% 130% at 6% 48%,
+      var(--scrim-strong) 0%,
+      var(--scrim-strong) 30%,
+      color-mix(in srgb, var(--ground) 42%, transparent) 56%,
+      transparent 84%
+    ),
+    linear-gradient(to bottom, var(--scrim) 0%, transparent 16%),
+    linear-gradient(to top, var(--scrim) 0%, transparent 18%);
+}
+
+.frontispiece-copy {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--page-max);
+  width: 100%;
+  margin-inline: auto;
+  padding: clamp(var(--space-6), 6vh, var(--space-9)) var(--gutter) var(--space-5);
+  align-self: center;
+}
+
+.frontispiece-eyebrow {
+  margin-bottom: var(--space-4);
+}
+
+.frontispiece-title {
+  font-size: var(--text-4xl);
+  font-variation-settings: 'opsz' 144;
+  max-width: var(--measure-display);
+  margin-bottom: var(--space-5);
+}
+
+.frontispiece-lede {
+  max-width: 38rem;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-top: var(--space-6);
+}
+
+.door {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: var(--hairline) solid var(--rule);
+  backdrop-filter: blur(6px);
+  transition: border-color var(--dur-ui) var(--ease-arrive),
+    background-color var(--dur-ui) var(--ease-arrive),
+    transform var(--dur-ui) var(--ease-arrive);
+}
+
+.door::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-plate) var(--ease-arrive);
+}
+
+.door:hover,
+.door:focus-visible {
+  border-color: var(--rule-strong);
+  background: var(--surface-raised);
+  transform: translateY(-2px);
+}
+
+.door:hover::before,
+.door:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.door-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+}
+
+.door-body {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.door-meta {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--hairline) solid var(--rule);
+  color: var(--ink-3);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.frontispiece-caption {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--page-max);
+  width: 100%;
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.frontispiece-caption span {
+  max-width: 52rem;
+}
+
+/* No-WebGL spine */
+/* Mirrors the 3D composition: spine to the right, copy to the left. */
+.canvas-slot--flat {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: var(--space-3);
+  padding: var(--space-9) var(--gutter);
+}
+
+.canvas-flat-spine {
+  inline-size: min(40rem, 52vw);
+  block-size: min(20rem, 36vh);
+  opacity: 0.9;
+}
+
+.canvas-flat-note {
+  color: var(--ink-3);
+}
+
+/* ---------- Contents ---------- */
+
+.contents,
+.mechanic {
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.contents-inner,
+.mechanic-inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-8) var(--gutter);
+}
+
+.program-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.program {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.program:last-child {
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.program-plate {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-variation-settings: 'opsz' 144;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.program-body {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.program-body h3 {
+  font-size: var(--text-2xl);
+}
+
+.program-body p {
+  color: var(--ink-2);
+}
+
+.program-cta {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: var(--hairline) solid color-mix(in srgb, var(--accent) 45%, transparent);
+  padding-bottom: 2px;
+  transition: border-color var(--dur-ui) var(--ease-arrive);
+}
+
+.program-cta:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- Mechanic ---------- */
+
+.mechanic-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.mechanic-text {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.mechanic-text h2 {
+  font-size: var(--text-3xl);
+}
+
+.mechanic-legend {
+  display: grid;
+  gap: var(--space-4);
+  border-left: var(--hairline) solid var(--rule);
+  padding-left: var(--space-6);
+}
+
+.evidence-legend {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.evidence-legend li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .mechanic-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .mechanic-legend {
+    border-left: 0;
+    border-top: var(--hairline) solid var(--rule);
+    padding-left: 0;
+    padding-top: var(--space-5);
+  }
+
+  .program {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 640px) {
+  .evidence-legend li {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

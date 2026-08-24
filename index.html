@@ -1,18 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="gallery">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0b0a" />
     <meta
       name="description"
       content="Design History Atlas — a timeline, language-pack toolkit, and future museum of web and digital design. v1 is globally aimed: strong packs and labeled stubs, no invented schools."
     />
     <title>Design History Atlas</title>
+    <script>
+      // Resolve the room before first paint so the page never flashes the wrong ground.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('atlas.theme')
+          var theme =
+            stored === 'gallery' || stored === 'paper'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'paper'
+                : 'gallery'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'paper' ? '#f4efe6' : '#0c0b0a')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'gallery'
+        }
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>

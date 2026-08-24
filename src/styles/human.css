@@ -1,0 +1,420 @@
+/* Human view: spine chart and period plates. */
+
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-7) var(--gutter) var(--space-10);
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  margin-bottom: var(--space-8);
+}
+
+.page-head h1 {
+  font-size: var(--text-4xl);
+  font-variation-settings: 'opsz' 144;
+  max-width: var(--measure-display);
+}
+
+.page-head .crumb {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.page-head .crumb a {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.section {
+  margin-bottom: var(--space-9);
+}
+
+/* Era accent resolution: cards carry both theme values, the theme picks one. */
+.plate,
+.spine-row {
+  --era-accent: var(--era-gallery, var(--accent));
+}
+
+[data-theme='paper'] .plate,
+[data-theme='paper'] .spine-row {
+  --era-accent: var(--era-paper, var(--accent));
+}
+
+/* ---------- Spine chart ---------- */
+
+.spine {
+  border: var(--hairline) solid var(--rule);
+  background: var(--surface);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.spine {
+  --spine-label-width: 17rem;
+}
+
+.spine-axis {
+  position: relative;
+  block-size: 1.4rem;
+  margin-left: var(--spine-label-width);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.spine-tick {
+  position: absolute;
+  inset-block-start: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.spine-tick::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 1.15rem;
+  block-size: 0.3rem;
+  border-left: var(--hairline) solid var(--rule-strong);
+}
+
+.spine-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.spine-link {
+  display: grid;
+  grid-template-columns: 2.4rem calc(var(--spine-label-width) - 2.4rem) 1fr;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  padding: 0.28rem 0;
+  border-bottom: var(--hairline) solid color-mix(in srgb, var(--rule) 60%, transparent);
+  transition: background-color var(--dur-ui) var(--ease-arrive);
+}
+
+.spine-link:hover,
+.spine-link:focus-visible {
+  background: var(--surface-hover);
+}
+
+.spine-plate {
+  font-size: var(--text-2xs);
+  color: var(--ink-3);
+}
+
+.spine-label {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  padding-right: var(--space-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spine-link:hover .spine-label,
+.spine-link:focus-visible .spine-label {
+  color: var(--ink);
+}
+
+.spine-track {
+  position: relative;
+  display: block;
+  block-size: 1.5rem;
+}
+
+.spine-bar {
+  position: absolute;
+  inset-block: 0.3rem;
+  display: flex;
+  align-items: center;
+  padding-inline: 0.45rem;
+  background: color-mix(in srgb, var(--era-accent) 32%, transparent);
+  border-left: 2px solid var(--era-accent);
+  transition: background-color var(--dur-ui) var(--ease-arrive);
+}
+
+.spine-bar--open {
+  mask-image: linear-gradient(to right, #000 78%, transparent 100%);
+}
+
+.spine-link:hover .spine-bar,
+.spine-link:focus-visible .spine-bar {
+  background: color-mix(in srgb, var(--era-accent) 48%, transparent);
+}
+
+.spine-years {
+  font-size: var(--text-2xs);
+  color: var(--ink-2);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.spine-footnote {
+  margin-top: var(--space-3);
+  color: var(--ink-3);
+  text-transform: none;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Plates ---------- */
+
+.plates {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.plate {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.plate:last-child {
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.plate > article {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 15rem;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  scroll-margin-top: 8rem;
+}
+
+.plate-index {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  border-left: 2px solid var(--era-accent);
+  padding-left: var(--space-3);
+}
+
+.plate-number {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-variation-settings: 'opsz' 144;
+  line-height: 0.9;
+  color: var(--era-accent);
+}
+
+.plate-years {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.plate-body {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.plate-title {
+  font-size: var(--text-2xl);
+}
+
+.plate-title a {
+  text-decoration: none;
+}
+
+.plate-title a:hover {
+  color: var(--era-accent);
+}
+
+.plate-synopsis {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+.plate-facts {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.plate-packs {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-chip);
+  padding: 0.2rem 0.5rem;
+  font-size: var(--text-2xs);
+  text-decoration: none;
+  color: var(--ink-2);
+  background: var(--surface);
+  transition: border-color var(--dur-ui) var(--ease-arrive),
+    color var(--dur-ui) var(--ease-arrive);
+}
+
+.pack-chip:hover {
+  border-color: var(--era-accent);
+  color: var(--ink);
+}
+
+.plates-preamble {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-loose);
+}
+
+/* ---------- Palette strip ---------- */
+
+.palette {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.palette-chips {
+  display: flex;
+  border: var(--hairline) solid var(--rule);
+}
+
+.palette-chips span {
+  inline-size: 1.6rem;
+  block-size: 1.1rem;
+}
+
+.palette--sm .palette-chips span {
+  inline-size: 0.7rem;
+  block-size: 1.1rem;
+}
+
+.palette-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  word-break: break-all;
+}
+
+/* ---------- Stub marking ---------- */
+
+.stub-mark {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  padding: var(--space-4) var(--space-5);
+  color: var(--ink-2);
+  background: var(--surface);
+  border: var(--hairline) solid color-mix(in srgb, var(--warn) 40%, var(--rule));
+  border-left: 0;
+  box-shadow: inset 3px 0 0 var(--warn);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--warn) 7%, transparent) 0 6px,
+    transparent 6px 14px
+  );
+}
+
+.stub-mark .label {
+  color: var(--warn);
+}
+
+/* ---------- Wings ---------- */
+
+.wing-list {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.wing-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  text-decoration: none;
+  border: var(--hairline) solid var(--rule);
+  background: var(--surface);
+  transition: border-color var(--dur-ui) var(--ease-arrive);
+}
+
+.wing-card:hover {
+  border-color: var(--warn);
+}
+
+.wing-card-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wing-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+@media (max-width: 1080px) {
+  .plate > article {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .plate-specimen {
+    grid-column: 2;
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .spine {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    --spine-label-width: 7.5rem;
+  }
+
+  .spine-label {
+    font-size: var(--text-2xs);
+  }
+
+  .spine-link {
+    grid-template-columns: 1.8rem calc(var(--spine-label-width) - 1.8rem) 1fr;
+  }
+
+  /* Five-year ticks collide once the track is this narrow. */
+  .spine-tick[data-decade='false'] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .plate > article {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .plate-index {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .plate-specimen {
+    grid-column: 1;
+    max-width: none;
+  }
+}
