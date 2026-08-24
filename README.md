@@ -6,7 +6,7 @@ It is **not** a finished Three.js museum and it does **not** invent historical s
 
 **Honesty line:** v1 is globally *aimed* — strong packs + labeled stubs.
 
-Canonical product brief: [`docs/ACCEPTED_BRIEF.md`](docs/ACCEPTED_BRIEF.md). Frozen IDs: [`data/frozen-ids.json`](data/frozen-ids.json). Visual system: [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+Canonical product brief: [`docs/ACCEPTED_BRIEF.md`](docs/ACCEPTED_BRIEF.md). Frozen IDs: [`data/frozen-ids.json`](data/frozen-ids.json). Visual system: [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md). Experiment orchestration trace: [`docs/experiment/`](docs/experiment/).
 
 ## Stack choice
 
